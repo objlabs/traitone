@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traitone 체험</title>
+  <link rel="stylesheet" href="traitone.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="traitone.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body class="tt">
+  <header class="intro">
+    <div id="mark"></div>
+    <div>
+      <h1>Traitone</h1>
+      <p>같은 데이터를 내가 편한 방식으로 봅니다. 아래 네 가지를 바꿔 보세요.</p>
+    </div>
+    <label class="start">아는 네 글자 유형으로 시작 <select id="code"></select></label>
+  </header>
+  <div class="bar"><div id="picker"></div></div>
+  <main>
+    <p class="tt-soft sample">동네 카페의 예시 데이터입니다. 어떤 방식을 골라도 내용과 할 수 있는 일은 같습니다. <button id="link" type="button">이 보기 링크 복사</button> <span id="copied" role="status"></span></p>
+    <div id="page"></div>
+    <details class="code"><summary>이 화면을 만든 코드 보기</summary><pre id="source"></pre></details>
+  </main>
+</body>
+</html>
