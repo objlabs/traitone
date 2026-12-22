@@ -1,32 +1,68 @@
 # Traitone
 
-보는 사람의 성향에 맞춰 같은 데이터를 다르게 보여 주는 디자인 시스템입니다. 지금은 컨셉을 확인하는 체험판입니다.
+같은 데이터를 **사람마다 편한 방식으로** 보여 주는 React 디자인 시스템입니다. 앱은 데이터의 뜻만 알려 주고, 표로 볼지 보드로 볼지, 숫자로 볼지 문장으로 볼지는 보는 사람이 고릅니다.
 
-`index.html`을 브라우저로 열면 됩니다. 설치나 빌드가 필요 없습니다.
+- [체험하기](https://objlabs.github.io/traitone/)
+- [테마 만들기](https://objlabs.github.io/traitone/theme.html): 컴포넌트를 한 페이지에서 바꿔 보고 ZIP으로 내려받기
 
-## 네 축
+## 시작하기
 
-| 축 | 선택 | 바꾸는 것 |
-| --- | --- | --- |
-| `focus` | `around` 주변까지 / `single` 하나에 집중 | 한 화면에 함께 두는 정보의 양 |
-| `start` | `detail` 세부부터 / `overview` 전체부터 | 자세한 값과 요약의 순서 |
-| `explain` | `compare` 숫자로 비교 / `context` 말로 풀어서 | 설명하는 방식 |
-| `arrange` | `ordered` 순서대로 / `open` 자유롭게 | 정리하고 둘러보는 방식 |
+아직 npm에는 올리지 않았습니다. [테마 만들기](https://objlabs.github.io/traitone/theme.html)에서 ZIP을 받아 `traitone` 폴더를 프로젝트의 `src`에 복사하세요.
 
-## 규칙
+```tsx
+import './traitone/styles.css';
+import { theme } from './traitone/theme';
+import { TraitoneProvider, TraitPicker, Button, List } from './traitone/react';
 
-1. 앱은 데이터의 뜻만 적습니다. 표, 보드, 차트 중 무엇을 쓸지는 적지 않습니다.
-2. 어떤 방식을 골라도 볼 수 있는 내용과 할 수 있는 일은 같습니다. 순서와 모양만 다르고, 접힌 내용은 한 번에 열립니다.
-3. 네 글자 유형은 시작값을 채우는 용도입니다. 축마다 따로 바꿀 수 있고, 행동을 보고 성향을 추측하지 않습니다.
-4. 고른 방식은 이 브라우저에만 저장합니다.
+<TraitoneProvider theme={theme}>
+  <TraitPicker />
+  <List items={tasks} fields={{ title: 'name', date: 'due', person: 'owner' }} />
+  <Button variant="primary">할 일 추가</Button>
+</TraitoneProvider>
+```
 
-## 파일
+## 네 가지 성향
 
-- `traitone.css`: 디자인 값(`--tt-…`)과 기본 부품. 브랜드는 값만 바꿉니다.
-- `traitone.js`: 성향 설정과 의미 부품(`collection`, `measure`, `feed`, `page`, `picker`)
-- `index.html`, `demo.js`, `demo.css`: 체험 페이지
+| 묻는 것 | 고를 수 있는 것 |
+| --- | --- |
+| 얼마나 함께 볼까요? | 주변까지 / 하나에 집중 |
+| 무엇부터 볼까요? | 세부부터 / 전체부터 |
+| 어떻게 설명할까요? | 숫자로 비교 / 말로 풀어서 |
+| 어떻게 정리할까요? | 순서대로 / 자유롭게 |
 
-공개 전에 정할 것: 상표 확인, 패키지 배포 방식.
+무엇을 골라도 내용과 기능은 같고 순서와 형태만 달라집니다. 선택은 그 브라우저에만 저장됩니다. 심리 검사가 아니며 성격을 판단하지 않습니다.
+
+## 바꾸기
+
+```tsx
+<TraitoneProvider theme={{ accent: '#7c3aed' }}>
+```
+
+색 하나만 바꿔도 글자색과 어두운 화면의 색이 읽기 쉽게 맞춰집니다.
+
+| 값 | 뜻 |
+| --- | --- |
+| `accent` | 대표 색 (`#rrggbb`) |
+| `tint` | 배경에 대표 색을 섞는 정도, 0–12 |
+| `radius` | 모서리, 0–24px |
+| `density` | 간격: `compact` `regular` `roomy` |
+| `font`, `size` | 글꼴, 글자 크기 13–18px |
+| `surface` | 카드: `flat` `line` `raised` |
+| `mode` | `system` `light` `dark` |
+| `components` | 컴포넌트별 기본 모양. 예: `{ Button: { shape: 'pill' } }` |
+
+문구는 한국어가 기본이고 `messages={en}`으로 영어를 씁니다.
+
+지원 범위와 구조는 [설계 문서](docs/DESIGN.md)에 있습니다.
+
+## 개발
+
+```bash
+npm install
+npm run dev
+```
+
+검사는 `npm run check`, `npm test`, 사이트 빌드는 `npm run site`입니다.
 
 ## 라이선스
 
