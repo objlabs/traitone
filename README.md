@@ -26,4 +26,8 @@
 - `traitone.js`: 성향 설정과 의미 부품(`collection`, `measure`, `feed`, `page`, `picker`)
 - `index.html`, `demo.js`, `demo.css`: 체험 페이지
 
-공개 전에 정할 것: 라이선스, 상표 확인, 패키지 배포 방식.
+공개 전에 정할 것: 상표 확인, 패키지 배포 방식.
+
+## 라이선스
+
+[MIT](LICENSE)
